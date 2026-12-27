@@ -1,0 +1,32 @@
+# Checks that every variant of the template creates a project that builds and passes its tests.
+# This file is not copied into new projects.
+name: Template
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  create-project:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        database: [sqlite, sqlserver, postgres]
+        no-sample: [false, true]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet new install .
+      # The name has a hyphen and sorts after "Microsoft" on purpose: both have broken new projects before.
+      - run: >
+          dotnet new clean-api --name My-Shop --output ${{ runner.temp }}/My-Shop
+          --database ${{ matrix.database }} --no-sample ${{ matrix.no-sample }}
+      - run: dotnet format --verify-no-changes && dotnet test
+        working-directory: ${{ runner.temp }}/My-Shop

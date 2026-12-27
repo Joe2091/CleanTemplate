@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json.schemastore.org/template",
+  "author": "Joe2091",
+  "classifications": ["Web", "API", "Clean Architecture"],
+  "identity": "CleanTemplate.Api.CSharp",
+  "name": "Clean Architecture API",
+  "shortName": "clean-api",
+  "description": "A .NET 10 Web API in four layers, with EF Core, health checks, OpenAPI and tests.",
+  "tags": {
+    "language": "C#",
+    "type": "solution"
+  },
+  "forms": {
+    "safeName": { "identifier": "safe_namespace" }
+  },
+  "preferNameDirectory": true,
+  "symbols": {
+    "projectName": {
+      "type": "derived",
+      "valueSource": "name",
+      "valueTransform": "safeName",
+      "replaces": "CleanTemplate",
+      "fileRename": "CleanTemplate"
+    },
+    "database": {
+      "type": "parameter",
+      "datatype": "choice",
+      "defaultValue": "sqlite",
+      "description": "The database the application uses.",
+      "choices": [
+        { "choice": "sqlite", "description": "SQLite, a local file. Nothing to install." },
+        { "choice": "sqlserver", "description": "SQL Server. Uses LocalDB in development." },
+        { "choice": "postgres", "description": "PostgreSQL." }
+      ]
+    },
+    "NoSample": {
+      "type": "parameter",
+      "datatype": "bool",
+      "defaultValue": "false",
+      "description": "Leave out the sample to-do feature."
+    },
+    "UseSqlite": { "type": "computed", "value": "(database == \"sqlite\")" },
+    "UseSqlServer": { "type": "computed", "value": "(database == \"sqlserver\")" },
+    "UsePostgres": { "type": "computed", "value": "(database == \"postgres\")" },
+    "httpPort": {
+      "type": "generated",
+      "generator": "port",
+      "parameters": { "low": 5000, "high": 5300, "fallback": 5077 },
+      "replaces": "5077"
+    },
+    "httpsPort": {
+      "type": "generated",
+      "generator": "port",
+      "parameters": { "low": 7000, "high": 7300, "fallback": 7080 },
+      "replaces": "7080"
+    }
+  },
+  "sources": [
+    {
+      "exclude": [
+        "**/[Bb]in/**",
+        "**/[Oo]bj/**",
+        "**/*.user",
+        "**/*.db",
+        "**/*.db-shm",
+        "**/*.db-wal",
+        "**/TestResults/**",
+        ".template.config/**",
+        ".git/**",
+        ".vs/**",
+        ".vscode/**",
+        ".idea/**",
+        ".claude/**",
+        ".github/workflows/template.yml",
+        "README.md"
+      ],
+      "rename": {
+        "README.project.md": "README.md"
+      },
+      "modifiers": [
+        {
+          "condition": "(NoSample)",
+          "exclude": ["**/*Todo*"]
+        }
+      ]
+    }
+  ]
+}
