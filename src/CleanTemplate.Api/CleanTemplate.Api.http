@@ -1,0 +1,9 @@
+@host = http://localhost:5077
+
+GET {{host}}/health/live
+
+###
+
+GET {{host}}/health/ready
+
+###
